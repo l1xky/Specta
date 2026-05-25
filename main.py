@@ -7,12 +7,6 @@ from core.config import (
     ADMIN_ID,
     CHANNEL,
     CONCURRENCY,
-    WEBAPP_EMBED,
-    WEBAPP_ENABLED,
-    WEB_APP_URL,
-    WEBAPP_HOST,
-    WEBAPP_PORT,
-    effective_token,
     validate_startup,
 )
 from db.storage import load_data
@@ -59,17 +53,6 @@ async def main():
     print(f"  @{state.bot_username or '?'}")
     print(f"  admin {ADMIN_ID}  channel {CHANNEL}")
     print(f"  premium {len(state.premium)}  proxies {len(state.proxy_list)}  workers {CONCURRENCY}")
-    if WEBAPP_ENABLED and WEBAPP_EMBED:
-        from core.webapp_embed import start_embedded_webapp
-
-        start_embedded_webapp()
-        print(f"  Mini App : http://{WEBAPP_HOST}:{WEBAPP_PORT}/")
-        if WEB_APP_URL:
-            print(f"  Web URL  : {WEB_APP_URL}")
-    elif WEBAPP_ENABLED:
-        print("  Mini App : enabled (set WEB_APP_URL or webapp_url.txt)")
-    else:
-        print("  Mini App : off")
     print("-" * 40)
 
     while True:

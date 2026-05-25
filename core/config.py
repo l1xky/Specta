@@ -49,37 +49,6 @@ GATES_NO_UPLOAD = os.environ.get("GATES_NO_UPLOAD", "").strip().lower() in (
     "yes",
 )
 
-_wen = os.environ.get("WEBAPP_ENABLED", "0").strip().lower()
-WEBAPP_ENABLED = _wen in ("1", "true", "yes")
-WEB_APP_URL = ""
-WEBAPP_EMBED = False
-if WEBAPP_ENABLED:
-    WEB_APP_URL = os.environ.get("WEB_APP_URL", "").strip()
-    if not WEB_APP_URL:
-        _wf = _ROOT / "webapp_url.txt"
-        if _wf.is_file():
-            try:
-                ln = _wf.read_text(encoding="utf-8").strip().splitlines()
-                WEB_APP_URL = (ln[0].strip() if ln else "").strip()
-            except OSError:
-                WEB_APP_URL = ""
-    _em = os.environ.get("WEBAPP_EMBED", "").strip().lower()
-    WEBAPP_EMBED = _em not in ("0", "false", "no")
-WEBAPP_HOST = os.environ.get("WEBAPP_HOST", "127.0.0.1").strip() or "127.0.0.1"
-WEBAPP_PORT = _env_int("WEBAPP_PORT", 8090)
-WEBAPP_TITLE = os.environ.get("WEBAPP_TITLE", "Specta").strip() or "Specta"
-
-
-def webapp_jwt_secret() -> str:
-    import hashlib
-
-    env = os.environ.get("WEBAPP_JWT_SECRET", "").strip()
-    if env:
-        return env
-    t = effective_token().encode()
-    return hashlib.sha256(b"webapp:" + t).hexdigest()
-
-
 PREM_F = "premium_users.txt"
 BAN_F = "banned_users.txt"
 PROXY_F = "proxies.txt"

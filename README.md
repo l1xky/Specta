@@ -44,7 +44,7 @@ Compared to typical one-file Telegram checkers, Specta is built to run like a re
 | Hits in groups | Manual forward | **Eye group** — auto-copy CHARGED/LIVE/VBV to a set group |
 | Callbacks | Anyone can press buttons | **Ownership** — inline actions tied to the user who opened the panel |
 | UI | Plain text | **Premium custom emoji** in messages & inline buttons (when configured) |
-| Extras | None | Credits, redeem codes, BIN bans, broadcast, optional Mini App |
+| Extras | None | Credits, redeem codes, BIN bans, broadcast |
 
 You get a maintained async codebase, SQLite persistence, and an admin panel most hobby bots never ship.
 
@@ -58,7 +58,6 @@ You get a maintained async codebase, SQLite persistence, and an admin panel most
 - User credits, redeem codes, per-user proxies
 - Role system: **Developer**, **Admin**, **User**
 - Admin inline panel: users, BIN bans, broadcast, gate management
-- Optional Telegram Mini App (`WEBAPP_ENABLED`)
 - Premium custom emoji support in messages and inline buttons
 
 ## Quick start
@@ -118,7 +117,6 @@ On first run, `bot.db` is created and your `TELEGRAM_ADMIN_ID` is stored as **de
 | `db/` | SQLite schema & helpers |
 | `services/` | Proxies, BIN lookup, reports |
 | `utils/` | Formatters, keyboards, emojis |
-| `webapp/` | Optional Mini App (FastAPI) |
 | `docs/` | Docs & branding assets |
 
 Example gate included: `commands/cf/` (template only — **not a working live gateway**; replace with your own via Add command).
@@ -151,7 +149,7 @@ The `command_upload/` package validates the file and generates `api.py` automati
 
 ## Environment reference
 
-See [.env.example](.env.example) for all options including Mini App and emoji settings.
+See [.env.example](.env.example) for optional settings and emoji configuration.
 
 ## Premium bot token & custom emoji look
 
@@ -174,7 +172,7 @@ Set `USE_PLAIN_EMOJI=1` in `.env` to force Unicode-only (no `<tg-emoji>` HTML) i
 
 ## Security notes
 
-- **Never commit** `.env`, `bot.db`, `webapp_url.txt`, or user report files
+- **Never commit** `.env`, `bot.db`, or user report files
 - Rotate your bot token if it was ever exposed in code or chats
 - `.gitignore` excludes runtime data by default
 
