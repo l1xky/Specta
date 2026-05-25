@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+webapp_url.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime data
+bot.db
+reports/*
+!reports/.gitkeep
+premium_users.txt
+banned_users.txt
+proxies.txt
+db/premium_emoji_overrides.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Node (not used by Specta bot)
+node_modules/
+package-lock.json
+
+# Logs
+*.log

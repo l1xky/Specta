@@ -1,0 +1,17 @@
+{
+  "live": [
+    "insufficient",
+    "over limit",
+    "exceeds",
+    "not sufficient",
+    "authentication required",
+    "3d secure",
+    "enrolled",
+    "strong customer"
+  ],
+  "charged": [
+    "CHARGED",
+    "SUCESS",
+    "Paid 1.0$"
+  ]
+}
